@@ -12,14 +12,14 @@ Lernkarten-Webanwendung zur Vorbereitung auf die IHK-Abschlussprüfung für Fach
 
 ## Technik
 
-- ASP.NET Core (.NET 10), C#
+- ASP.NET Core (.NET 9), C#
 - Razor Pages für die Verwaltung (serverseitiges Rendering)
 - Web-API und JavaScript für den Lernmodus (clientseitiges Rendering)
 - Entity Framework Core mit SQLite
 
 ## Starten
 
-Voraussetzung: .NET 10 SDK oder neuer mit installierter ASP.NET-Core-10-Runtime
+Voraussetzung: .NET 9 SDK (ab 9.0.200)
 
 ```bash
 dotnet run --project Pruefungstrainer
