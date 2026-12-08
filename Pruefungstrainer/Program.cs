@@ -1,7 +1,13 @@
+using Microsoft.EntityFrameworkCore;
+using Pruefungstrainer.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+builder.Services.AddDbContext<PruefungstrainerContext>(options =>
+    options.UseSqlite("Data Source=pruefungstrainer.db"));
 
 var app = builder.Build();
 
