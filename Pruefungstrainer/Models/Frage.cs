@@ -8,7 +8,7 @@
         public string Loesung { get; set; } = "";
         public int MaxPunkte { get; set; }
         public int ThemaId { get; set; }
-        public Thema Thema { get; set; } = null!;
+        public Thema? Thema { get; set; }
         public List<Antwortversuch> Antwortversuche { get; set; } = new();
     }
 }

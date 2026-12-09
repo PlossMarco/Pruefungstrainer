@@ -1,0 +1,44 @@
+﻿@page
+@model Pruefungstrainer.Pages.Fragen.CreateModel
+@{
+    ViewData["Title"] = "Frage anlegen";
+}
+
+<h1>Frage anlegen</h1>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Frage.Titel" class="form-label"></label>
+        <input asp-for="Frage.Titel" class="form-control">
+        <span asp-validation-for="Frage.Titel" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Frage.Text" class="form-label"></label>
+        <textarea asp-for="Frage.Text" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Frage.Text" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Frage.Loesung" class="form-label"></label>
+        <textarea asp-for="Frage.Loesung" class="form-control"></textarea>
+        <span asp-validation-for="Frage.Loesung" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Frage.MaxPunkte" class="form-label"></label>
+        <input asp-for="Frage.MaxPunkte" class="form-control" />
+        <span asp-validation-for="Frage.MaxPunkte" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Frage.ThemaId" class="form-label">Thema</label>
+        <select asp-for="Frage.ThemaId" asp-items="Model.ThemaAuswahl" class="form-select"></select>
+        <span asp-validation-for="Frage.ThemaId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Speichern</button>
+    <a asp-page="./Index">Abbrechen</a>
+</form>

@@ -22,7 +22,7 @@
                 <td>@frage.Id</td>
                 <td>@frage.Titel</td>
                 <td>@frage.MaxPunkte</td>
-                <td>@frage.Thema.Name</td>
+                <td>@(frage.Thema?.Name ?? "ohne Thema")</td>
             </tr>
         }
     </tbody>
