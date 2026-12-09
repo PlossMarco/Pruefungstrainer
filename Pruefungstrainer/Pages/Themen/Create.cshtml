@@ -1,0 +1,20 @@
+﻿@page
+@model Pruefungstrainer.Pages.Themen.CreateModel
+@{
+    ViewData["Title"] = "Thema anlegen";
+}
+
+<h1>Thema anlegen</h1>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Thema.Name" class="form-label"></label>
+        <input asp-for="Thema.Name" class="form-control">
+        <span asp-validation-for="Thema.Name" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Speichern</button>
+    <a asp-page="/Fragen/Index">Abbrechen</a>
+</form>
