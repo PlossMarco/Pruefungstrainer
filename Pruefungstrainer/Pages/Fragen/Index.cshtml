@@ -8,6 +8,14 @@
 <a asp-page="./Create" class="btn btn-primary">Anlegen</a>
 <a asp-page="/Themen/Create" class="btn btn-primary">Neues Thema</a>
 
+<form method="get" class="mb-3">
+    <select asp-for="ThemaId" asp-items="Model.ThemaAuswahl" class="form-select">
+        <option value="">Alle Themen</option>
+    </select>
+    <button type="submit" class="btn btn-secondary">Filtern</button>
+</form>
+
+
 <table class="table">
     <thead>
         <tr>
