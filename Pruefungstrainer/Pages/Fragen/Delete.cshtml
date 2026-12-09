@@ -1,0 +1,15 @@
+﻿@page "{id:int}"
+@model Pruefungstrainer.Pages.Fragen.DeleteModel
+@{
+    ViewData["Title"] = "Frage löschen";
+}
+
+<h1>Frage löschen</h1>
+<p>Willst du <strong>@Model.Frage.Titel</strong> wirklich löschen?</p>
+<p>@Model.Frage.Text</p>
+<p>Es werden außerdem alle Antwortversuche und die Statistik dazu gelöscht.</p>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Löschen</button>
+    <a asp-page="./Index">Abbrechen</a>
+</form>

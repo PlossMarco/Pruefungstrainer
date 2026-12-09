@@ -14,6 +14,7 @@
             <th>Titel</th>
             <th>Maximale Punkte</th>
             <th>Thema</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -24,6 +25,10 @@
                 <td>@frage.Titel</td>
                 <td>@frage.MaxPunkte</td>
                 <td>@(frage.Thema?.Name ?? "ohne Thema")</td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@frage.Id">Bearbeiten</a>
+                    <a asp-page="./Delete" asp-route-id="@frage.Id">Löschen</a>
+                </td>
             </tr>
         }
     </tbody>
