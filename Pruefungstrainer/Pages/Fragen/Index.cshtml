@@ -1,0 +1,29 @@
+﻿@page
+@model Pruefungstrainer.Pages.Fragen.IndexModel
+@{
+    ViewData["Title"] = "Fragen";
+}
+
+<h1>Fragen</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>FrageNr.</th>
+            <th>Titel</th>
+            <th>Maximale Punkte</th>
+            <th>Thema</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var frage in Model.Fragen)
+        {
+            <tr>
+                <td>@frage.Id</td>
+                <td>@frage.Titel</td>
+                <td>@frage.MaxPunkte</td>
+                <td>@frage.Thema.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>
