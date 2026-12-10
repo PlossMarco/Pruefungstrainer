@@ -47,6 +47,7 @@ namespace Pruefungstrainer.Migrations
 
                     b.Property<string>("Loesung")
                         .IsRequired()
+                        .HasMaxLength(2000)
                         .HasColumnType("TEXT");
 
                     b.Property<int>("MaxPunkte")
@@ -54,6 +55,7 @@ namespace Pruefungstrainer.Migrations
 
                     b.Property<string>("Text")
                         .IsRequired()
+                        .HasMaxLength(4000)
                         .HasColumnType("TEXT");
 
                     b.Property<int>("ThemaId")
@@ -61,6 +63,7 @@ namespace Pruefungstrainer.Migrations
 
                     b.Property<string>("Titel")
                         .IsRequired()
+                        .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
@@ -78,6 +81,7 @@ namespace Pruefungstrainer.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(70)
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
