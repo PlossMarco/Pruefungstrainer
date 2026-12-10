@@ -1,0 +1,36 @@
+﻿@page
+@model Pruefungstrainer.Pages.Statistik.IndexModel
+@{
+    ViewData["Title"] = "Statistik";
+}
+
+<h1>Statistik</h1>
+
+@if (Model.Zeilen.Count == 0)
+{
+    <p>Noch keine Antwortversuche erfasst.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Thema</th>
+                <th>Versuche</th>
+                <th>Punkte</th>
+                <th>Prozent</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var zeile in Model.Zeilen)
+            {
+                <tr>
+                    <td>@zeile.Name</td>
+                    <td>@zeile.Anzahl</td>
+                    <td>@zeile.Punkte / @zeile.MaxPunkte</td>
+                    <td>@zeile.Prozent.ToString("0.0") %</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
