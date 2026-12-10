@@ -32,5 +32,13 @@ else
                 </tr>
             }
         </tbody>
+        <tfoot>
+            <tr class="fw-bold">
+                <td>@Model.Gesamt.Name</td>
+                <td>@Model.Gesamt.Anzahl</td>
+                <td>@Model.Gesamt.Punkte / @Model.Gesamt.MaxPunkte</td>
+                <td>@Model.Gesamt.Prozent.ToString("0.0") %</td>
+            </tr>
+        </tfoot>
     </table>
 }

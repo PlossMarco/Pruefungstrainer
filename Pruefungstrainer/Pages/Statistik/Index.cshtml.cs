@@ -24,6 +24,8 @@ namespace Pruefungstrainer.Pages.Statistik
 
         public List<ThemaZeile> Zeilen { get; set; } = new();
 
+        public ThemaZeile Gesamt { get; set; } = new();
+
         public async Task OnGetAsync()
         {
             var zeilen = await _context.Antwortversuche
@@ -39,6 +41,14 @@ namespace Pruefungstrainer.Pages.Statistik
                 .ToListAsync();
 
             Zeilen = zeilen.OrderBy(z => z.Prozent).ToList();
+
+            Gesamt = new ThemaZeile
+            {
+                Name = "Gesamt",
+                Anzahl = Zeilen.Sum(z => z.Anzahl),
+                Punkte = Zeilen.Sum(z => z.Punkte),
+                MaxPunkte = Zeilen.Sum(z => z.MaxPunkte)
+            };
         }
     }
 }
