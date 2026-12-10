@@ -6,20 +6,24 @@
 
 <h1>Lernen</h1>
 
-<p>Thema: <span id="thema"></span></p>
-<h2 id="frageText"></h2>
-<p>Höchstpunktzahl: <span id="maxPunkte"></span></p>
+<div class="card mt-3">
+	<div class="card-body">
+		<span id="thema" class="badge bg-secondary"></span>
+		<h2 id="frageText" class="mt-2"></h2>
+		<p class="text-muted">Höchstpunkte: <span id="maxPunkte"></span> Punkt(e)</p>
 
-<button id="knopfAufdecken" class="btn btn-secondary">Lösung aufdecken</button>
+		<button id="knopfAufdecken" class="btn btn-secondary">Lösung anzeigen</button>
 
-<div id="loesungBereich" hidden>
-	<p id="loesung"></p>
-	<label for="punkte">Punkte</label>
-	<input id="punkte" type="number" min="0" />
-	<button id="knopfSpeichern" class="btn btn-primary">Speichern</button>
+		<div id="loesungBereich" class="mt-3" hidden>
+			<div id="loesung" class="alert alert-info"></div>
+			<label for="punkte" class="form-label">Punkte</label>
+			<input id="punkte" type="number" min="0" class="form-control w-25 mb-2" />
+			<button id="knopfSpeichern" class="btn btn-primary">Speichern</button>
+		</div>
+	</div>
 </div>
 
-<p id="meldung" class="text-danger"></p>
+<p id="meldung" class="text-danger mt-3"></p>
 
 <button id="knopfNaechste" class="btn btn-outline-primary">Nächste Frage</button>
 
@@ -64,7 +68,7 @@
 			const antwort = await fetch("/api/antwortversuche", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ frageId: aktuelleFrage.id, erreichtePunkte : punkte })
+				body: JSON.stringify({ frageId: aktuelleFrage.id, erreichtePunkte: punkte })
 			});
 
 			if (!antwort.ok) {
