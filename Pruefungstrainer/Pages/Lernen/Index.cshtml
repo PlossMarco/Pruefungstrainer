@@ -1,0 +1,81 @@
+﻿@page
+@model Pruefungstrainer.Pages.Lernen.IndexModel
+@{
+	ViewData["Title"] = "Lernen";
+}
+
+<h1>Lernen</h1>
+
+<p>Thema: <span id="thema"></span></p>
+<h2 id="frageText"></h2>
+<p>Höchstpunktzahl: <span id="maxPunkte"></span></p>
+
+<button id="knopfAufdecken" class="btn btn-secondary">Lösung aufdecken</button>
+
+<div id="loesungBereich" hidden>
+	<p id="loesung"></p>
+	<label for="punkte">Punkte</label>
+	<input id="punkte" type="number" min="0" />
+	<button id="knopfSpeichern" class="btn btn-primary">Speichern</button>
+</div>
+
+<p id="meldung" class="text-danger"></p>
+
+<button id="knopfNaechste" class="btn btn-outline-primary">Nächste Frage</button>
+
+@section Scripts {
+	<script>
+		let aktuelleFrage = null;
+
+		async function frageLaden() {
+			const antwort = await fetch("/api/fragen/zufall");
+			if (!antwort.ok) {
+				document.getElementById("meldung").textContent = "Keine Frage gefunden.";
+				return;
+			}
+			aktuelleFrage = await antwort.json();
+			document.getElementById("thema").textContent = aktuelleFrage.thema;
+			document.getElementById("frageText").textContent = aktuelleFrage.text;
+			document.getElementById("maxPunkte").textContent = aktuelleFrage.maxPunkte;
+			document.getElementById("loesungBereich").hidden = true;
+			document.getElementById("meldung").textContent = "";
+		}
+
+		async function loesungAufdecken() {
+			const antwort = await fetch("/api/fragen/" + aktuelleFrage.id + "/loesung");
+			if (!antwort.ok) {
+				document.getElementById("meldung").textContent = "Lösung konnte nicht geladen werden.";
+				return;
+			}
+			const daten = await antwort.json();
+			document.getElementById("loesung").textContent = daten.loesung;
+			document.getElementById("loesungBereich").hidden = false;
+		}
+
+		document.getElementById("knopfAufdecken").addEventListener("click", loesungAufdecken);
+
+		async function loesungSpeichern() {
+			const punkte = Number(document.getElementById("punkte").value);
+			const antwort = await fetch("/api/antwortversuche", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ frageId: aktuelleFrage.id, erreichtePunkte : punkte })
+			});
+			if (!antwort.ok) {
+				if (antwort.status === 400) {
+					document.getElementById("meldung").textContent = await antwort.json();
+				} else {
+					document.getElementById("meldung").textContent = "Speichern fehlgeschlagen.";
+				}
+				return;
+			}
+			document.getElementById("punkte").value = "";
+			frageLaden();
+		}
+
+		document.getElementById("knopfSpeichern").addEventListener("click", loesungSpeichern);
+		document.getElementById("knopfNaechste").addEventListener("click", frageLaden);
+
+		frageLaden();
+	</script>
+}
