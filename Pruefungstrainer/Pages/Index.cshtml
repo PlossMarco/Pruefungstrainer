@@ -1,10 +1,13 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Start";
 }
-
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Prüfungstrainer</h1>
+    <p class="lead">Abschlussprüfungsfragen verwalten, lernen und auswerten.</p>
+
+    <a class="btn btn-primary btn-lg m-2" asp-page="/Lernen/Index">Lernen starten</a>
+    <a class="btn btn-outline-primary btn-lg m-2" asp-page="/Fragen/Index">Fragen</a>
+    <a class="btn btn-outline-primary btn-lg m-2" asp-page="/Statistik/Index">Statistik</a>
 </div>
