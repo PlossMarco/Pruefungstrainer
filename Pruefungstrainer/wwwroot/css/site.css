@@ -31,5 +31,5 @@ body {
 }
 
 .mit-umbruechen {
-    white-space: pre-line;
+    white-space: pre-wrap;
 }
