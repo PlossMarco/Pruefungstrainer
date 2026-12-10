@@ -55,12 +55,18 @@
 		document.getElementById("knopfAufdecken").addEventListener("click", loesungAufdecken);
 
 		async function loesungSpeichern() {
-			const punkte = Number(document.getElementById("punkte").value);
+			const eingabe = document.getElementById("punkte").value;
+			if (eingabe === "") {
+				document.getElementById("meldung").textContent = "Bitte die erreichte Punktzahl eingeben.";
+				return;
+			}
+			const punkte = Number(eingabe);
 			const antwort = await fetch("/api/antwortversuche", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ frageId: aktuelleFrage.id, erreichtePunkte : punkte })
 			});
+
 			if (!antwort.ok) {
 				if (antwort.status === 400) {
 					document.getElementById("meldung").textContent = await antwort.json();
