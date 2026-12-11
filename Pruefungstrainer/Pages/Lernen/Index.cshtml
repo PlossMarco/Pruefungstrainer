@@ -6,6 +6,10 @@
 
 <h1>Lernen</h1>
 
+<select id="themenAuswahl" asp-items="Model.ThemaAuswahl" class="form-select w-auto">
+	<option value="">Alle Themen</option>
+</select>
+
 <div class="card mt-3">
 	<div class="card-body">
 		<span id="thema" class="badge bg-secondary"></span>
@@ -32,7 +36,14 @@
 		let aktuelleFrage = null;
 
 		async function frageLaden() {
-			const antwort = await fetch("/api/fragen/zufall");
+			const themaId = document.getElementById("themenAuswahl").value;
+
+			let url = "/api/fragen/zufall";
+			if (themaId !== "") {
+				url = url + "?themaId=" + themaId;
+			}
+
+			const antwort = await fetch(url);
 			if (!antwort.ok) {
 				document.getElementById("meldung").textContent = "Keine Frage gefunden.";
 				return;
@@ -85,6 +96,8 @@
 
 		document.getElementById("knopfSpeichern").addEventListener("click", loesungSpeichern);
 		document.getElementById("knopfNaechste").addEventListener("click", frageLaden);
+
+		document.getElementById("themenAuswahl").addEventListener("change", frageLaden);
 
 		frageLaden();
 	</script>
